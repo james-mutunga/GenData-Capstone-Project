@@ -61,3 +61,24 @@ A single Google rating does not tell the whole story. Combining county-level fil
 - **For Resort Operators:** It offers a way to compare their resort's rating, review count, and collected price with other resorts in the same county.
 
 The dashboard is a research and comparison aid. Travelers should confirm current prices and availability with the resort before booking.
+
+---
+
+## Review against my presentation notes (17 Dec 2026)
+
+### Dashboard fixes to make
+- **"Highest Rated Resorts by County":** the bars show **review counts** (e.g. 422, 403), and ratings only appear on hover. Either retitle the chart or make the bars show the rating.
+- **Price chart:** Kajiado and Isiolo show empty bars because no price was returned. Add a note: "No price data for Kajiado and Isiolo."
+
+### From my notes, not built yet
+- Picking the top N resorts also **highlights them on the map**.
+- The **lowest**-satisfaction resorts.
+- Answer: **do people actually prefer the coast?**
+
+### Future improvements (to check if doable)
+- **Filter by water type** (coastal / lakeside / riverside). Doable: the data has no water-type column yet, so add one (mostly by county: Mombasa, Kilifi, Kwale, Lamu = coastal; Kisumu, Nakuru = lakeside; Narok, Kajiado, Isiolo = riverside/safari; check edge cases by hand), then add the filter in Tableau.
+- Distance to the beach, and whether a resort has a private beach.
+- Room count and maximum capacity (from resort websites).
+- Facilities (free WiFi etc.), crime data, reliable utilities and connectivity.
+- A chatbot where someone can ask about any resort (e.g. "Is PrideInn Nyali good?"), e.g. using Gemini summaries; needs an API key.
+- Auto-detect the user's location.

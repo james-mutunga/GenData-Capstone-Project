@@ -103,5 +103,6 @@ In December 2026 I rebuilt it: a clearer problem, a new look, a tidier dashboard
 
 - **A budget filter**
 - **More prices**
+- **A chatbot** to ask about any resort, like "a cheap resort in Diani rated 4.5+"
 - **All Kenyan resorts,** not just waterfront ones
 - **Show the top resorts on the map**

@@ -1,14 +1,14 @@
 # 1. What problem are you solving?
+> Businesses or your audience care about problems. Make the problem clear and relatable
 
-**The Problem:** Travelers can struggle to choose the right resort because a single Google rating does not tell the whole story. It does not show the range of destinations in a region, the prices returned for the dates being researched, or how widely reviewed a highly rated resort is.
+It's hard to know which waterfront resort fits your budget and the region you want. So people often book a popular one, and may pay more than they need to.
 
-**The Audience:** Leisure and business travelers, as well as travel agents helping clients compare accommodation.
-
-**The Decision:** Which waterfront resort should a traveler shortlist in a chosen region of Kenya?
-
-**The Question:** How can travelers filter resorts by county and compare their ratings, collected prices, and review counts in one place?
+**Who it's for:** travellers, and travel agents advising clients.
 
 # 2. What tools did you use?
+> Python? GeoPanadas? Google Big Query?
+> Tell your audience how you got the answer,  tools show your capability
+> Dive deep in this in your technical article
 
 - **Google Places API:** Collected data for 168 waterfront resorts, including Google ratings and review counts.
 - **Python (Pandas):** Cleaned the dataset, removed duplicates, and prepared the data for analysis and visualization.
@@ -19,6 +19,8 @@
 - **Streamlit:** Built the storytelling web app, which presents the findings and embeds the Tableau dashboard.
 
 # 3. What insights do you want to discover, and what solutions do you offer?
+> Don’t just say “dashboard done.”
+> Share the “aha!” moments, they matter more that the visuals
 
 The analysis is organized around four dimensions that users can explore interactively.
 
@@ -55,6 +57,8 @@ The analysis is organized around four dimensions that users can explore interact
 A single Google rating does not tell the whole story. Combining county-level filtering, rating-based rankings, collected prices, and review counts gives travelers a broader basis for comparing waterfront resorts. In this dataset, Narok (Masai Mara) has the highest average collected price, while coastal and lake destinations offer other price points. These comparisons describe the collected dataset and should not be treated as a guarantee of current prices.
 
 # 4. How could a business or community benefit from your work?
+> Be specific. Think money saved, process improves, better decisions made
+> That’s your **real value**
 
 - **For Travelers:** The dashboard makes it easier to compare resorts by destination, rating, price, and review count without manually opening many listings.
 - **For Travel Agents:** It provides a starting point for shortlisting resorts in a client's preferred county and comparing the available rating and pricing information.
@@ -69,6 +73,10 @@ The dashboard is a research and comparison aid. Travelers should confirm current
 ### Dashboard fixes to make
 - **"Highest Rated Resorts by County":** the bars show **review counts** (e.g. 422, 403), and ratings only appear on hover. Either retitle the chart or make the bars show the rating.
 - **Price chart:** Kajiado and Isiolo show empty bars because no price was returned. Add a note: "No price data for Kajiado and Isiolo."
+
+- **Add recommendations:** the app has 3 clear insights but only one soft recommendation ("check the review count"). Add 2–3 proper recommendations.
+- **Don't assume:** "You are paying for the exclusivity of the wildlife" claims a reason the data doesn't show. Soften it, e.g. "likely reflecting safari access".
+- **Tableau background (19/11 note):** the dashboard is white inside a dark app. Decide whether to match them.
 
 ### From my notes, not built yet
 - Picking the top N resorts also **highlights them on the map**.

@@ -6,7 +6,7 @@ A dashboard and app that help **travellers and travel agents** find the right wa
 
 📊 **Dashboard:** [Kenya Waterfront Resorts on Tableau](https://public.tableau.com/app/profile/james.mutunga/viz/Kenya_Waterfront_Resorts_Dashboard/Dashboard)
 
-> **What I found: popular resorts cost twice as much, for the same rating.**
+> **What I found: famous resorts cost double, but aren't rated higher.**
 
 ## Why it exists
 
@@ -16,15 +16,15 @@ I used to watch a lot of travel vlogs, and the water always caught my eye. That'
 
 ## What I found
 
-| | Popular | Lesser-known |
+| Price for one night | Famous | Less famous |
 |---|---|---|
 | **All resorts** | KES 23,175, rated 4.4 | KES 11,400, rated 4.4 |
 | **Diani** | KES 24,900, rated 4.3 | KES 10,950, rated 4.6 |
 
 - **Look past the famous names.** Start with resorts that have 50 to 999 reviews
-- **On a tight budget?** Kisumu and Nakuru are the cheapest
+- **On a tight budget?** Kisumu and Nakuru have the lowest prices
 
-*Prices are the typical (middle) price for one night. Popular means 1,000+ reviews. Based on the 83 resorts with a price and at least 50 reviews.*
+*Prices are the typical (middle) price. Famous means 1,000+ Google reviews, less famous means 50 to 999. Based on the 83 resorts with a price and at least 50 reviews.*
 
 ## Screenshots
 

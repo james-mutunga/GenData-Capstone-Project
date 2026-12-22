@@ -28,10 +28,10 @@ It's hard to know which waterfront resort fits your budget and the region you wa
 3. **Pricing:** what does a night cost?
 4. **Popularity:** hidden gem or tourist giant?
 
-**Aha:** popular resorts cost twice as much, for the same rating.
+**Aha:** famous resorts cost double, but aren't rated higher.
 
-- In Diani, lesser-known ones cost less and rate higher
-- Kisumu and Nakuru are the cheapest
+- In Diani, the less famous resorts are cheaper and rated higher
+- Kisumu and Nakuru have the lowest prices
 
 **Solution:** a dashboard and app to compare resorts by region, price and rating.
 

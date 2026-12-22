@@ -50,9 +50,12 @@ st.markdown("""
     .bar div { display: flex; align-items: center; gap: 12px; }
     .bar i { height: 40px; border-radius: 6px; }
     .bar b { color: #FFFFFF; font-size: 1.15rem; white-space: nowrap; }
+    .unit { color: #9FB6CC; font-size: 0.95rem; margin: -10px 0 14px 0; }
+    .bar small { color: #9FB6CC; font-size: 0.9rem; }
+    .bar { line-height: 1.25; }
     .tip { color: #FFFFFF; font-size: 1.1rem; border-top: 1px solid #1F4D73; margin-top: 22px; padding-top: 18px; }
     .tip b { color: #2EC4B6; }
-    .small .head { font-size: 1.45rem; margin-bottom: 18px; } .small { min-height: 330px; }
+    .small .head { font-size: 1.45rem; margin-bottom: 18px; } .small { min-height: 385px; }
     .small .bar { grid-template-columns: 120px 1fr; } .small .bar i { height: 32px; } .small .bar b { font-size: 1.05rem; }
     .note { color: #9FB6CC; font-size: 0.95rem; margin-top: 12px; }
 </style>
@@ -178,28 +181,28 @@ def dashboard():
 def finding(headline, bars, tip, size=""):
     longest = max(price for _, price, _ in bars)
     rows = "".join(
-        f"<div class='bar'>{label}<div><i style='width:{price / longest * 70:.0f}%; background-color:{colour}'></i><b>KES {price:,}</b></div></div>"
+        f"<div class='bar'><span>{label}</span><div><i style='width:{price / longest * 70:.0f}%; background-color:{colour}'></i><b>KES {price:,}</b></div></div>"
         for label, price, colour in bars
     )
-    st.markdown(f"<div class='main {size}'><div class='head'>{headline}</div>{rows}<div class='tip'><b>What to do:</b> {tip}</div></div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='main {size}'><div class='head'>{headline}</div><div class='unit'>Price for one night</div>{rows}<div class='tip'><b>What to do:</b> {tip}</div></div>", unsafe_allow_html=True)
 
 
 def found():
     st.markdown("## What I Found")
     grey, teal = "#3D5F7E", "#1C8C86"
-    finding("Popular resorts cost twice as much, for the same rating",
-            [("Popular (4.4)", 23175, grey), ("Lesser-known (4.4)", 11400, teal)],
+    finding("Famous resorts cost double, but aren't rated higher",
+            [("Famous<br><small>rated 4.4</small>", 23175, grey), ("Less famous<br><small>rated 4.4</small>", 11400, teal)],
             "look past the famous names. Start with resorts that have 50 to 999 reviews.")
     c1, c2 = st.columns(2)
     with c1:
-        finding("In Diani, lesser-known ones cost less and rate higher",
-                [("Popular (4.3)", 24900, grey), ("Lesser (4.6)", 10950, teal)],
-                "try Pendo Villas or PrideInn Hotel Diani. Both are under KES 8,000.", "small")
+        finding("In Diani, the less famous resorts are cheaper and rated higher",
+                [("Famous<br><small>rated 4.3</small>", 24900, grey), ("Less famous<br><small>rated 4.6</small>", 10950, teal)],
+                "try Pendo Villas or PrideInn Hotel Diani. Both are rated 4.6 and cost under KES 8,000 a night.", "small")
     with c2:
-        finding("Kisumu and Nakuru are the cheapest",
+        finding("Kisumu and Nakuru have the lowest prices",
                 [("Narok", 39525, grey), ("Nakuru", 11400, teal), ("Kisumu", 9675, teal)],
                 "on a tight budget, start by the lakes.", "small")
-    st.markdown("""<div class='note'>Prices are the typical (middle) price for one night. Popular means 1,000+ reviews, lesser-known means 50 to 999.
+    st.markdown("""<div class='note'>Prices are the typical (middle) price. Famous means 1,000+ Google reviews, less famous means 50 to 999.
     Based on the 83 resorts with a price and at least 50 reviews, so use it as a guide.</div>""", unsafe_allow_html=True)
 
 

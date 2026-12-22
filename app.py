@@ -106,7 +106,7 @@ def intro():
     st.markdown("## Who Made It")
     st.markdown(
         "Built by **James Mutunga** as a Zindua School project. "
-        "[Code on GitHub](https://github.com/james-mutunga/GenData-Capstone-Project) · "
+        "[Code on GitHub](https://github.com/james-mutunga/kenya-waterfront-resorts) · "
         "[Dashboard on Tableau](https://public.tableau.com/app/profile/james.mutunga/viz/Kenya_Waterfront_Resorts_Dashboard/Dashboard)"
     )
 

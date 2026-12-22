@@ -71,8 +71,8 @@ Four charts, one question each:
 
 1. Clone the repo
    ```bash
-   git clone https://github.com/james-mutunga/GenData-Capstone-Project.git
-   cd GenData-Capstone-Project
+   git clone https://github.com/james-mutunga/kenya-waterfront-resorts.git
+   cd kenya-waterfront-resorts
    ```
 2. Create a virtual environment and install dependencies
    ```bash

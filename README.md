@@ -7,6 +7,8 @@ A dashboard and app that help **travellers and travel agents** find the right wa
 📊 **Dashboard:** [Kenya Waterfront Resorts on Tableau](https://public.tableau.com/app/profile/james.mutunga/viz/Kenya_Waterfront_Resorts_Dashboard/Dashboard)
 
 > **What I found: famous resorts cost double, but aren't rated higher.**
+>
+> 🚧 **Work in progress:** I'm rechecking the prices, so this finding may change.
 
 ## Why it exists
 

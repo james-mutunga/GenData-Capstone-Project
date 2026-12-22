@@ -1,53 +1,106 @@
-# Kenya Waterfront Resorts: What Matters to Guests?
+# 🌊 Kenya Waterfront Resorts
 
-## Live Dashboards
-- **[Interactive Tableau Dashboard](https://public.tableau.com/app/profile/james.mutunga/viz/Kenya_Waterfront_Resorts_Dashboard/Dashboard)** — explore the data.
-- **[Streamlit Storytelling App](https://gendata-capstone-project-pwhzhknvfsdeitztyethbe.streamlit.app/)**
+A dashboard and app that help **travellers and travel agents** find the right waterfront resort in Kenya, by **region**, **price** and **rating**. Built with Python, Tableau and Streamlit.
 
-## Project Overview
-Travelers choosing a waterfront resort in Kenya usually see a single Google rating, which does not show the full picture. This project analyzes **168 waterfront resorts** across the Kenyan coast, inland lakes, and safari rivers to help travelers compare destinations.
+🔗 **Live app:** https://kenya-waterfront-resorts.streamlit.app/
 
-A single rating can hide important differences. By combining geospatial mapping, rating-based rankings, collected pricing, and review-count data, the project lets travelers filter resorts by county and explore the highest-rated options in that area.
+📊 **Dashboard:** [Kenya Waterfront Resorts on Tableau](https://public.tableau.com/app/profile/james.mutunga/viz/Kenya_Waterfront_Resorts_Dashboard/Dashboard)
 
-## Key Insights
-- **Interactive exploration:** Select a Kenyan county on the map to filter the dashboard.
-- **Top N ranking:** Choose to view the Top 5, 10, or 20 highest-rated resorts in the selected county. To reduce the influence of ratings based on very few reviews, this chart includes only resorts with at least 50 reviews.
-- **Pricing context:** Compare the minimum and average collected price per night (KES) by county. County averages use only resorts with a returned price.
-- **Hidden gems vs. tourist giants:** Explore the relationship between a resort's Google rating and its review count. This helps distinguish highly rated resorts with relatively few reviews from highly rated, widely reviewed resorts.
+> **What I found: popular resorts cost twice as much, for the same rating.**
 
-## Tools & Technologies
-- **Google Places API:** Collected Google ratings and review counts for 168 waterfront resorts.
-- **Python (Pandas):** Used for data cleaning, formatting, deduplication, and merging pricing data.
-- **Python (GeoPandas):** Performed a spatial join to assign resort coordinates to Kenyan county boundaries, with manual corrections where needed.
-- **Apify (Google Hotels Scraper):** Collected pricing information for 96 of the 168 resorts (57%) for the dates searched. No price was returned for the remaining 72 resorts. These collected prices are a snapshot and may change; they are not a continuous real-time feed.
-- **Python (VADER and keyword-based aspect analysis):** Examined review text for positive mentions of themes such as views, service, food, rooms, and amenities, then assigned each resort its most frequently mentioned positive theme. Resorts without a matching positive mention are labelled “General”.
-- **Tableau:** Built the interactive dashboard with four analytical views.
-- **Streamlit:** Built the storytelling app, which presents the findings and embeds the Tableau dashboard.
+## Why it exists
 
-## The Four Dimensions of the Dashboard
-The analysis is organized around four questions:
+It's hard to know which waterfront resort fits your budget and the region you want. So people often book a popular one, and may pay more than they need to.
 
-1. **Destination:** Where are the resorts located? — interactive county map.
-2. **Reputation:** Which resorts have the highest ratings? — Top N bar chart.
-3. **Pricing & Value:** What are the minimum and average collected prices per night? — price chart.
-4. **Popularity:** How do ratings relate to review counts? — scatterplot.
+I used to watch a lot of travel vlogs, and the water always caught my eye. That's how I picked this topic.
 
-## Repository Structure
-- `Data/` — contains the final master dataset (`kenya_resorts_clean.csv`) and the Kenyan county shapefiles.
-- `images/` — contains the chart images displayed in the Streamlit app.
-- `resort_analysis.ipynb` — notebook for API data collection, cleaning, geospatial analysis, pricing collection, and review-theme analysis.
-- `app.py` — Streamlit storytelling application.
-- `project_template.md` — project narrative and business value summary.
-- `README.md` — project documentation.
-- `requirements.txt` — required Python packages.
+## What I found
+
+| | Popular | Lesser-known |
+|---|---|---|
+| **All resorts** | KES 23,175, rated 4.4 | KES 11,400, rated 4.4 |
+| **Diani** | KES 24,900, rated 4.3 | KES 10,950, rated 4.6 |
+
+- **Look past the famous names.** Start with resorts that have 50 to 999 reviews
+- **On a tight budget?** Kisumu and Nakuru are the cheapest
+
+*Prices are the typical (middle) price for one night. Popular means 1,000+ reviews. Based on the 83 resorts with a price and at least 50 reviews.*
+
+## Screenshots
+
+**Intro:** the problem, my objectives and who it's for.
+
+![Intro page](screenshots/intro.png)
+
+**Live Dashboard:** click a county to filter everything.
+
+![Tableau dashboard](screenshots/dashboard.png)
+
+**What I Found:** the findings, and what to do about them.
+
+![What I Found page](screenshots/what-i-found.png)
+
+## The dashboard
+
+Four charts, one question each:
+
+- **Destination:** where are the resorts?
+- **Reputation:** which are rated highest?
+- **Pricing:** what does a night cost?
+- **Popularity:** hidden gem or tourist giant?
+
+## Tech stack
+
+- **googlemaps** (Google Places API): found the resorts, ratings and reviews
+- **pandas**: cleaned the data
+- **GeoPandas**: matched each resort to its county
+- **Apify**: got prices from Google Hotels
+- **Tableau**: the dashboard
+- **Streamlit**: the app
+
+## What's in this repo
+
+| File | What it is |
+|---|---|
+| `app.py` | The Streamlit app |
+| `resort_analysis.ipynb` | Collecting and cleaning the data |
+| `Data/` | The resorts, and the county map |
+| `project_template.md` | The project story |
+
+## Getting started
+
+1. Clone the repo
+   ```bash
+   git clone https://github.com/james-mutunga/GenData-Capstone-Project.git
+   cd GenData-Capstone-Project
+   ```
+2. Create a virtual environment and install dependencies
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate        # Windows
+   pip install -r requirements.txt
+   ```
+3. Run the app
+   ```bash
+   streamlit run app.py
+   ```
+
+## How it was built
+
+This started as my GenData project at Zindua School (October 2026). My first idea was whether **noise** near a resort affects its rating. My teacher said it was too narrow, so I changed it to helping people choose where to book.
+
+In December 2026 I rebuilt it: a clearer problem, a new look, a tidier dashboard, and a page for what I found.
 
 ## Limitations
-- Google Places data does not provide complete pricing or amenity information.
-- Pricing was returned for 96 resorts (57%) for the dates searched. No price was returned for the other 72 resorts; missing prices are excluded from county price averages.
-- **County coverage:** The dataset includes resorts in Kajiado and Isiolo along the Athi and Ewaso Nyiro rivers, respectively, as part of the project's wider definition of waterfront destinations.
-- The review-theme labels use keyword matching and VADER sentiment at the clause level. They are indicative labels, not a full summary of guest reviews.
-- The analysis describes relationships in the collected data; it does not establish that location causes a particular rating.
 
-## Future Improvements
-- Collect pricing across more dates and from additional reliable sources to improve coverage.
-- Develop a richer review-analysis approach that summarizes the reasons guests praise or criticize each resort.
+- **72 resorts have no price**
+- **Prices don't update.** They're from one search, for 1 December 2026
+- **Some resorts are near the water, not on it**
+- It shows **what** is happening, not **why**
+
+## What's next
+
+- **A budget filter**
+- **More prices**
+- **All Kenyan resorts,** not just waterfront ones
+- **Show the top resorts on the map**

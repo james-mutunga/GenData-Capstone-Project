@@ -7,14 +7,14 @@ st.set_page_config(page_title="Kenya Waterfront Resorts", page_icon="🌊", layo
 # Colours: navy = background, teal = highlights, sand = the beach and small details
 st.markdown("""
 <style>
-    .stApp { background-color: #0B1D33; color: #FFFFFF; }
+    .stApp { background-color: #071526; color: #FFFFFF; }
     [data-testid="stHeader"] { background: transparent; }
     [data-testid="stMainBlockContainer"] { padding-top: 3rem; max-width: 1200px; }
     h1, h2, h3, h4 { color: #FFFFFF; font-weight: 800; }
     p, li { color: #C9D6E3; font-size: 1.1rem; line-height: 1.6; }
 
     /* Left menu */
-    [data-testid="stSidebar"] { background-color: #071526; }
+    [data-testid="stSidebar"] { background-color: #000000; }
     [data-testid="stSidebar"] { border-right: 1px solid #1C3A57; }
     [data-testid="stSidebar"] * { color: #C9D6E3; }
     [data-testid="stNavSectionHeader"], [data-testid="stNavSectionHeader"] * { font-size: 1.05rem; font-weight: 800; color: #FFFFFF; }

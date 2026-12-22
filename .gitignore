@@ -6,3 +6,6 @@ Data/*BACKUP*
 # Python cache
 __pycache__/
 .ipynb_checkpoints/
+
+# My planning notes
+project_template.md

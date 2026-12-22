@@ -67,7 +67,6 @@ Four charts, one question each:
 | `app.py` | The Streamlit app |
 | `resort_analysis.ipynb` | Collecting and cleaning the data |
 | `Data/` | The resorts, and the county map |
-| `project_template.md` | The project story |
 
 ## Getting started
 

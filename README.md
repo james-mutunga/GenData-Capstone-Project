@@ -87,7 +87,7 @@ Four charts, one question each:
 
 ## How it was built
 
-This started as my GenData project at Zindua School (October 2026). My first idea was whether **noise** near a resort affects its rating. My teacher said it was too narrow, so I changed it to helping people choose where to book.
+This started as my GenData project at Zindua School (October 2026).
 
 In December 2026 I rebuilt it: a clearer problem, a new look, a tidier dashboard, and a page for what I found.
 
